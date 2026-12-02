@@ -2857,8 +2857,13 @@ html, body, #root {
 }
 
 .jw-demo-btn.is-previewing {
-  border-color: var(--border-strong);
-  background: var(--surface);
+  border-color: var(--warn);
+  background: var(--tone-amber-bg);
+  color: var(--fg);
+}
+
+.jw-demo-btn.is-previewing .jw-demo-play {
+  color: var(--warn);
 }
 
 .jw-split-right {

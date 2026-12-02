@@ -309,14 +309,104 @@ interface JudgeWelcomeProps {
   onReturnToBoard?: () => void
 }
 
-type PreviewPreset = 'ehd' | 'pdac' | 'knee' | 'pituitary'
+type PreviewPreset = 'ehd' | 'pdac' | 'perirectal' | 'knee' | 'pituitary'
 
 function previewForDemo(c: GuidedDemoCase): PreviewPreset | null {
   if (c.id.startsWith('ehd')) return 'ehd'
   if (c.id.startsWith('pdac')) return 'pdac'
+  if (c.id.startsWith('perirectal')) return 'perirectal'
   if (c.id.startsWith('knee')) return 'knee'
   if (c.id.startsWith('pituitary')) return 'pituitary'
   return null
+}
+
+function PerirectalPreviewBoard() {
+  return (
+    <main className="wb-board">
+      <header className="wb-top">
+        <div className="wb-top-left">
+          <span className="wb-case-id">Case 3</span>
+          <div className="wb-hx-group">
+            <div className="wb-hx-text">42F · Retrorectal / presacral cystic mass, pelvic pressure</div>
+          </div>
+        </div>
+        <div className="wb-top-right">
+          <span className="wb-mod-pill">Pelvic MRI</span>
+          <span className="wb-mod-pill">Prior 2024 CT</span>
+        </div>
+      </header>
+
+      <section className="wb-grid">
+        <div className="wb-slot tone-rose">
+          <div className="wb-slot-title">Primary / Lesion</div>
+          <div className="wb-items">
+            <div className="wb-item">
+              <div className="wb-item-left">
+                <span className="wb-sym sym-up">▲</span>
+                <span className="wb-item-text">Multilocular retrorectal cystic mass, T2-hyperintense</span>
+              </div>
+              <span className="wb-metric">4.6 cm</span>
+            </div>
+            <div className="wb-item">
+              <div className="wb-item-left">
+                <span className="wb-sym sym-warn">!</span>
+                <span className="wb-item-text">Focal internal T1-bright proteinaceous locule, no solid enhancement</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="wb-slot tone-amber">
+          <div className="wb-slot-title">Prior Comparison</div>
+          <div className="wb-items">
+            <div className="wb-item">
+              <div className="wb-item-left">
+                <span className="wb-sym sym-up">▲</span>
+                <span className="wb-item-text">Interval growth vs. 2024 CT (3.1 → 4.6 cm)</span>
+              </div>
+              <span className="wb-metric">+1.5 cm</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="wb-slot tone-emerald">
+          <div className="wb-slot-title">Local Invasion / Planes</div>
+          <div className="wb-items">
+            <div className="wb-item is-clear">
+              <div className="wb-item-left">
+                <span className="wb-sym sym-clear">✓</span>
+                <span className="wb-item-text">Displaces rectum anteriorly; intact rectal wall &amp; sacrum</span>
+              </div>
+            </div>
+            <div className="wb-item is-clear">
+              <div className="wb-item-left">
+                <span className="wb-sym sym-clear">✓</span>
+                <span className="wb-item-text">No suspicious pelvic lymphadenopathy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="wb-slot tone-violet">
+          <div className="wb-slot-title">Impression / Advisor Pin</div>
+          <div className="wb-items">
+            <div className="wb-item">
+              <div className="wb-item-left">
+                <span className="wb-sym sym-new">•</span>
+                <span className="wb-item-text">DDx: Tailgut cyst (favored) vs. epidermoid cyst vs. rectal duplication cyst</span>
+              </div>
+            </div>
+            <div className="wb-item">
+              <div className="wb-item-left">
+                <span className="wb-sym sym-warn">!</span>
+                <span className="wb-item-text">Recommend complete surgical excision given interval growth</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
 }
 
 const EMPTY_CHANGED = new Set<string>()
@@ -417,6 +507,7 @@ export default function JudgeWelcome({
             {previewId === 'pdac' && (
               <PdacBoard board={MOCK_CASES.pdac} activeIdx={0} changedIds={EMPTY_CHANGED} onCaseIdChange={NOOP} />
             )}
+            {previewId === 'perirectal' && <PerirectalPreviewBoard />}
             {previewId === 'knee' && (
               <KneeBoard board={MOCK_CASES.knee} activeIdx={0} changedIds={EMPTY_CHANGED} onCaseIdChange={NOOP} />
             )}
