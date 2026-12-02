@@ -33,3 +33,7 @@ npm run dev
 ## Note on Patient Data
 
 All bundled FHIR patient charts and demo cases are **100% synthetic** and contain no PHI.
+
+## License
+
+Licensed under the [PolyForm Noncommercial License 1.0.0](./LICENSE) — free to view, run, and modify for personal, academic, research, and evaluation purposes; commercial use is prohibited without written permission.
