@@ -2906,6 +2906,10 @@ html, body, #root {
   padding: 20px 26px 24px;
 }
 
+.jw-preview-scaler .wb-board.jw-general-preview {
+  height: 650px;
+}
+
 .jw-preview-badge {
   position: absolute;
   right: 14px;

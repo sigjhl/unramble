@@ -322,7 +322,7 @@ function previewForDemo(c: GuidedDemoCase): PreviewPreset | null {
 
 function PerirectalPreviewBoard() {
   return (
-    <main className="wb-board">
+    <main className="wb-board jw-general-preview">
       <header className="wb-top">
         <div className="wb-top-left">
           <span className="wb-case-id">Case 3</span>
