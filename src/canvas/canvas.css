@@ -17,13 +17,13 @@
   --font-ui: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Light-mode subtle tile tones */
-  --tone-rose-bg: #fdf6f6;      --tone-rose-bd: #f0d7d9;      --tone-rose-title: #9f2d36;
-  --tone-amber-bg: #fdfaf3;     --tone-amber-bd: #efe2c4;     --tone-amber-title: #94620e;
-  --tone-emerald-bg: #f4fbf7;   --tone-emerald-bd: #d1eadb;   --tone-emerald-title: #1d6f49;
-  --tone-sky-bg: #f4f9fd;       --tone-sky-bd: #d2e4f3;       --tone-sky-title: #1d5d8c;
-  --tone-violet-bg: #f8f6fd;    --tone-violet-bd: #e1d8f3;    --tone-violet-title: #5b3d99;
-  --tone-neutral-bg: #f6f6f7;   --tone-neutral-bd: #dcdce0;   --tone-neutral-title: #18181b;
+  /* Light-mode clear semantic tile tones */
+  --tone-rose-bg: #fde8ea;      --tone-rose-bd: #e89ca4;      --tone-rose-title: #b4232d;
+  --tone-amber-bg: #fef3d6;     --tone-amber-bd: #e5b85c;     --tone-amber-title: #9a5b04;
+  --tone-emerald-bg: #e3f7ec;   --tone-emerald-bd: #7ecba2;   --tone-emerald-title: #146c43;
+  --tone-sky-bg: #e4f2fc;       --tone-sky-bd: #85bce5;       --tone-sky-title: #15588a;
+  --tone-violet-bg: #efeafd;    --tone-violet-bd: #b59ee6;    --tone-violet-title: #56329e;
+  --tone-neutral-bg: #f4f4f6;   --tone-neutral-bd: #d4d4da;   --tone-neutral-title: #18181b;
 }
 
 [data-theme="dark"] {
@@ -38,13 +38,13 @@
   --down: #34d399;
   --warn: #f5a623;
 
-  /* Dark-mode subtle per-tile tones on pure black */
-  --tone-rose-bg: #151011;      --tone-rose-bd: #2c1d20;      --tone-rose-title: #f2a0a6;
-  --tone-amber-bg: #15130e;     --tone-amber-bd: #2b2418;     --tone-amber-title: #e6c278;
-  --tone-emerald-bg: #0e1512;   --tone-emerald-bd: #1b2c24;   --tone-emerald-title: #7dd3a8;
-  --tone-sky-bg: #0e1318;       --tone-sky-bd: #1b2733;       --tone-sky-title: #8ac2ee;
-  --tone-violet-bg: #131018;    --tone-violet-bd: #251f33;    --tone-violet-title: #bda6ee;
-  --tone-neutral-bg: #141416;   --tone-neutral-bd: #2e2e34;   --tone-neutral-title: #ffffff;
+  /* Dark-mode clear semantic per-tile tones on pure black */
+  --tone-rose-bg: #261114;      --tone-rose-bd: #6b2630;      --tone-rose-title: #ff8e97;
+  --tone-amber-bg: #251c0d;     --tone-amber-bd: #6b4e1a;     --tone-amber-title: #f6c25b;
+  --tone-emerald-bg: #0d2219;   --tone-emerald-bd: #1f5c41;   --tone-emerald-title: #5ee3a5;
+  --tone-sky-bg: #0e1e2b;       --tone-sky-bd: #214e73;       --tone-sky-title: #7ac4fa;
+  --tone-violet-bg: #1c132a;    --tone-violet-bd: #4c3275;    --tone-violet-title: #c7a9ff;
+  --tone-neutral-bg: #141417;   --tone-neutral-bd: #2f2f36;   --tone-neutral-title: #ffffff;
 }
 
 * { box-sizing: border-box; }
@@ -2764,5 +2764,188 @@ html, body, #root {
   .tx-drawer {
     bottom: 104px;
     width: calc(100vw - 16px);
+  }
+}
+
+/* ── Split-Hero Entry Page (Desktop 2-col with Live Board Preview) ── */
+.jw-wrap.jw-split {
+  width: min(1240px, calc(100vw - 48px));
+  margin: auto;
+  padding: 20px 0 92px;
+  display: grid;
+  grid-template-columns: 370px minmax(0, 1fr);
+  align-items: center;
+  gap: 44px;
+  text-align: left;
+}
+
+.jw-split-left {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.jw-split-left .jw-hero {
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.jw-split-left .jw-title {
+  font-size: 46px;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.jw-split-left .jw-sub {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+.jw-voice-sample {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 10px 13px;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.jw-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.jw-wave i {
+  display: block;
+  width: 2.5px;
+  border-radius: 99px;
+  background: var(--warn);
+}
+
+.jw-voice-quote {
+  font: 12px/1.35 var(--font-mono);
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jw-voice-quote s {
+  color: var(--faint);
+}
+
+.jw-voice-quote strong {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.jw-pill-left {
+  align-items: flex-start;
+}
+
+.jw-pill-left .jw-demo-stack {
+  width: 100%;
+  max-width: 100%;
+}
+
+.jw-demo-btn.is-previewing {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.jw-split-right {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.jw-preview-frame {
+  position: relative;
+  width: 100%;
+  height: 552px;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  overflow: hidden;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.jw-split-right:hover .jw-preview-frame {
+  border-color: var(--muted);
+  transform: translateY(-2px);
+}
+
+.jw-preview-scaler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 980px;
+  height: 760px;
+  transform: scale(0.79);
+  transform-origin: top left;
+  pointer-events: none;
+  user-select: none;
+}
+
+.jw-preview-scaler .wb-board {
+  height: auto;
+  overflow: hidden;
+  padding: 20px 26px 24px;
+}
+
+.jw-preview-badge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font: 500 11.5px/1 var(--font-mono);
+  color: var(--muted);
+  pointer-events: none;
+  opacity: 0.92;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.jw-split-right:hover .jw-preview-badge {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+@media (max-width: 1180px) {
+  .jw-wrap.jw-split {
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 28px;
+  }
+  .jw-preview-frame {
+    height: 490px;
+  }
+  .jw-preview-scaler {
+    transform: scale(0.68);
+  }
+}
+
+@media (max-width: 940px) {
+  .jw-wrap.jw-split {
+    grid-template-columns: 1fr;
+    width: min(440px, calc(100vw - 32px));
+    padding: 20px 0 120px;
+    text-align: center;
+  }
+  .jw-split-left .jw-hero,
+  .jw-pill-left {
+    align-items: center;
+  }
+  .jw-split-right {
+    display: none;
   }
 }

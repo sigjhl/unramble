@@ -1,4 +1,10 @@
+import { useState } from 'react'
 import { MicIcon } from '../components/icons'
+import EhdBoard from './EhdBoard'
+import PdacBoard from './PdacBoard'
+import KneeBoard from './KneeBoard'
+import PituitaryBoard from './PituitaryBoard'
+import { MOCK_CASES } from './mockCases'
 
 export interface GuidedDemoClause {
   startSec: number
@@ -303,6 +309,19 @@ interface JudgeWelcomeProps {
   onReturnToBoard?: () => void
 }
 
+type PreviewPreset = 'ehd' | 'pdac' | 'knee' | 'pituitary'
+
+function previewForDemo(c: GuidedDemoCase): PreviewPreset | null {
+  if (c.id.startsWith('ehd')) return 'ehd'
+  if (c.id.startsWith('pdac')) return 'pdac'
+  if (c.id.startsWith('knee')) return 'knee'
+  if (c.id.startsWith('pituitary')) return 'pituitary'
+  return null
+}
+
+const EMPTY_CHANGED = new Set<string>()
+const NOOP = () => {}
+
 export default function JudgeWelcome({
   onStartDemo,
   onStartMic,
@@ -310,43 +329,109 @@ export default function JudgeWelcome({
   returnLabel = 'Current Case',
   onReturnToBoard
 }: JudgeWelcomeProps) {
+  const [previewId, setPreviewId] = useState<PreviewPreset>('ehd')
+  const activeDemoForPreview =
+    GUIDED_DEMO_CASES.find(c => previewForDemo(c) === previewId) || GUIDED_DEMO_CASES[0]
+
+  const handleHoverDemo = (c: GuidedDemoCase) => {
+    const next = previewForDemo(c)
+    if (next) setPreviewId(next)
+  }
+
   return (
-    <div className="jw-wrap jw-minimal">
-      <div className="jw-hero jw-hero-center">
-        <div className="jw-eyebrow">PRAGMA · RSNA 2026</div>
-        <h1 className="jw-title">Unramble</h1>
-        <p className="jw-sub jw-sub-center">
-          Voice-first prep canvas for resident readouts and tumor boards. Speak naturally while scrolling — auto-selects
-          subspecialty staging schemas, pulls synthetic HL7 FHIR R4 labs on demand, and runs a search-grounded Clinical
-          Advisor without blocking dictation.
-        </p>
-        {canReturnToBoard && onReturnToBoard && (
-          <button type="button" className="jw-return-btn" onClick={onReturnToBoard}>
-            ← Back to {returnLabel}
-          </button>
-        )}
+    <div className="jw-wrap jw-split">
+      <div className="jw-split-left">
+        <div className="jw-hero">
+          <h1 className="jw-title">Unramble</h1>
+          <p className="jw-sub">
+            Voice-first prep canvas for resident readouts and tumor boards. Ramble out loud while scrolling — get a
+            live structured board.
+          </p>
+          <div className="jw-voice-sample" aria-hidden="true">
+            <span className="jw-wave">
+              <i style={{ height: 6 }} />
+              <i style={{ height: 14 }} />
+              <i style={{ height: 18 }} />
+              <i style={{ height: 10 }} />
+              <i style={{ height: 16 }} />
+              <i style={{ height: 11 }} />
+              <i style={{ height: 7 }} />
+              <i style={{ height: 15 }} />
+              <i style={{ height: 18 }} />
+              <i style={{ height: 9 }} />
+            </span>
+            <span className="jw-voice-quote">
+              “<s>3.7 cm</s>… oh wait, <strong>4 cm above ARJ</strong>”
+            </span>
+          </div>
+          {canReturnToBoard && onReturnToBoard && (
+            <button type="button" className="jw-return-btn" onClick={onReturnToBoard}>
+              ← Back to {returnLabel}
+            </button>
+          )}
+        </div>
+
+        <div className="jw-pill-section jw-pill-left">
+          <div className="jw-pill-caption">Run a live voiced case (interrupt &amp; take over anytime)</div>
+          <div className="jw-demo-stack">
+            {GUIDED_DEMO_CASES.map(c => (
+              <button
+                key={c.id}
+                type="button"
+                className={`jw-demo-btn ${previewForDemo(c) === previewId ? 'is-previewing' : ''}`}
+                onMouseEnter={() => handleHoverDemo(c)}
+                onFocus={() => handleHoverDemo(c)}
+                onClick={() => onStartDemo(c)}
+              >
+                <span className="jw-demo-play">▶</span>
+                <span className="jw-demo-btn-title">{c.title}</span>
+              </button>
+            ))}
+            {onStartMic && (
+              <>
+                <div className="jw-or-divider">
+                  <span>or</span>
+                </div>
+                <button type="button" className="jw-demo-btn jw-mic-btn" onClick={onStartMic}>
+                  <MicIcon size={15} />
+                  <span>Dictate Live</span>
+                </button>
+              </>
+            )}
+          </div>
+        </div>
       </div>
 
-      <div className="jw-pill-section">
-        <div className="jw-pill-caption">Run a live voiced case (interrupt &amp; take over anytime)</div>
-        <div className="jw-demo-stack">
-          {GUIDED_DEMO_CASES.map(c => (
-            <button key={c.id} type="button" className="jw-demo-btn" onClick={() => onStartDemo(c)}>
-              <span className="jw-demo-play">▶</span>
-              <span className="jw-demo-btn-title">{c.title}</span>
-            </button>
-          ))}
-          {onStartMic && (
-            <>
-              <div className="jw-or-divider">
-                <span>or</span>
-              </div>
-              <button type="button" className="jw-demo-btn jw-mic-btn" onClick={onStartMic}>
-                <MicIcon size={15} />
-                <span>Dictate Live</span>
-              </button>
-            </>
-          )}
+      <div
+        className="jw-split-right"
+        onClick={() => onStartDemo(activeDemoForPreview)}
+        role="button"
+        tabIndex={-1}
+        title={`Run live demo: ${activeDemoForPreview.title}`}
+      >
+        <div className="jw-preview-frame">
+          <div className="jw-preview-scaler">
+            {previewId === 'ehd' && (
+              <EhdBoard board={MOCK_CASES.ehd} activeIdx={0} changedIds={EMPTY_CHANGED} onCaseIdChange={NOOP} />
+            )}
+            {previewId === 'pdac' && (
+              <PdacBoard board={MOCK_CASES.pdac} activeIdx={0} changedIds={EMPTY_CHANGED} onCaseIdChange={NOOP} />
+            )}
+            {previewId === 'knee' && (
+              <KneeBoard board={MOCK_CASES.knee} activeIdx={0} changedIds={EMPTY_CHANGED} onCaseIdChange={NOOP} />
+            )}
+            {previewId === 'pituitary' && (
+              <PituitaryBoard
+                board={MOCK_CASES.pituitary}
+                activeIdx={0}
+                changedIds={EMPTY_CHANGED}
+                onCaseIdChange={NOOP}
+              />
+            )}
+          </div>
+          <div className="jw-preview-badge">
+            <span>▶ Preview · Click to run live</span>
+          </div>
         </div>
       </div>
     </div>
