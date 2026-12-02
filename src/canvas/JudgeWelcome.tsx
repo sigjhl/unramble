@@ -330,15 +330,11 @@ function PerirectalPreviewBoard() {
             <div className="wb-hx-text">42F · Retrorectal / presacral cystic mass, pelvic pressure</div>
           </div>
         </div>
-        <div className="wb-top-right">
-          <span className="wb-mod-pill">Pelvic MRI</span>
-          <span className="wb-mod-pill">Prior 2024 CT</span>
-        </div>
       </header>
 
-      <section className="wb-grid">
+      <section className="wb-grid cols-2">
         <div className="wb-slot tone-rose">
-          <div className="wb-slot-title">Primary / Lesion</div>
+          <div className="wb-slot-title">Primary Findings</div>
           <div className="wb-items">
             <div className="wb-item">
               <div className="wb-item-left">
@@ -350,56 +346,62 @@ function PerirectalPreviewBoard() {
             <div className="wb-item">
               <div className="wb-item-left">
                 <span className="wb-sym sym-warn">!</span>
-                <span className="wb-item-text">Focal internal T1-bright proteinaceous locule, no solid enhancement</span>
+                <span className="wb-item-text">Internal T1-bright proteinaceous locule, no solid enhancement</span>
               </div>
             </div>
           </div>
         </div>
 
         <div className="wb-slot tone-amber">
-          <div className="wb-slot-title">Prior Comparison</div>
+          <div className="wb-slot-title">Associated / Secondary</div>
           <div className="wb-items">
             <div className="wb-item">
               <div className="wb-item-left">
                 <span className="wb-sym sym-up">▲</span>
-                <span className="wb-item-text">Interval growth vs. 2024 CT (3.1 → 4.6 cm)</span>
+                <span className="wb-item-text">Interval growth vs. prior 2024 CT (3.1 → 4.6 cm)</span>
               </div>
               <span className="wb-metric">+1.5 cm</span>
+            </div>
+            <div className="wb-item">
+              <div className="wb-item-left">
+                <span className="wb-sym sym-new">•</span>
+                <span className="wb-item-text">Anterior displacement of the mid-to-lower rectum</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="wb-slot tone-emerald">
-          <div className="wb-slot-title">Local Invasion / Planes</div>
+        <div className="wb-slot tone-sky">
+          <div className="wb-slot-title">Pertinent Negatives / Other</div>
           <div className="wb-items">
             <div className="wb-item is-clear">
               <div className="wb-item-left">
                 <span className="wb-sym sym-clear">✓</span>
-                <span className="wb-item-text">Displaces rectum anteriorly; intact rectal wall &amp; sacrum</span>
+                <span className="wb-item-text">Intact rectal wall and sacrum — no bony erosion</span>
               </div>
             </div>
             <div className="wb-item is-clear">
               <div className="wb-item-left">
                 <span className="wb-sym sym-clear">✓</span>
-                <span className="wb-item-text">No suspicious pelvic lymphadenopathy</span>
+                <span className="wb-item-text">No suspicious pelvic lymphadenopathy or free fluid</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="wb-slot tone-violet">
-          <div className="wb-slot-title">Impression / Advisor Pin</div>
+        <div className="wb-slot tone-neutral">
+          <div className="wb-slot-title">Impression / Plan</div>
           <div className="wb-items">
             <div className="wb-item">
               <div className="wb-item-left">
                 <span className="wb-sym sym-new">•</span>
-                <span className="wb-item-text">DDx: Tailgut cyst (favored) vs. epidermoid cyst vs. rectal duplication cyst</span>
+                <span className="wb-item-text">DDx: Tailgut cyst (favored) vs. epidermoid vs. duplication cyst</span>
               </div>
             </div>
             <div className="wb-item">
               <div className="wb-item-left">
                 <span className="wb-sym sym-warn">!</span>
-                <span className="wb-item-text">Recommend complete surgical excision given interval growth</span>
+                <span className="wb-item-text">Complete surgical excision recommended given interval growth</span>
               </div>
             </div>
           </div>
