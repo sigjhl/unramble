@@ -135,7 +135,7 @@ export const MOCK_CASES: Record<PresetId, MdtBoardState> = {
       pillTone: { intervention: 'clear' },
       biliaryVariant: 'rpd_to_lhd',
       biliaryVariantNote: 'RPD → LHD',
-      ductNote: 'Extends ~30% into RAD; RPD–LHD confluence involved, spares L 2°',
+      ductNote: 'Involves proximal RAD and RPD–LHD confluence; spares L 2° confluence',
       ducts: {
         r2: { fill: 30, tone: 'inv' },
         rpd: { fill: 80, tone: 'inv' },
@@ -144,7 +144,7 @@ export const MOCK_CASES: Record<PresetId, MdtBoardState> = {
         lhd: { fill: 85, tone: 'inv' },
         l2: { fill: 0, tone: 'inv' },
         chd: { fill: 100, tone: 'inv' },
-        supraCbd: { fill: 40, tone: 'warn' },
+        supraCbd: { fill: 0, tone: 'inv' },
         intraCbd: { fill: 0, tone: 'inv' }
       },
       vessels: {
