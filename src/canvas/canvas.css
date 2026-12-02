@@ -2907,7 +2907,9 @@ html, body, #root {
 }
 
 .jw-preview-scaler .wb-board.jw-general-preview {
-  height: 650px;
+  max-width: 820px;
+  height: 620px;
+  margin: 0 auto;
 }
 
 .jw-preview-badge {
